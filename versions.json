@@ -1,5 +1,11 @@
 [
   {
+    "tag": "v1.4.3",
+    "date": "2027-01-01",
+    "notes": "Une petite pastille rouge pour les nouvelles versions 🔴\n\nÀ partir de cette version, Potiwotah vérifie à l’ouverture si une mise à jour est disponible. La pastille te guide de Réglages à À propos, puis au bouton « Mettre à jour ». Tu choisis quand télécharger l’APK.\n\nL’application consulte la liste publique des versions sur GitHub Pages. Ton historique et tes réglages restent sur ton téléphone. Sans connexion, tu peux continuer à enregistrer tes verres comme d’habitude.",
+    "versionCode": 55
+  },
+  {
     "tag": "v1.4.2",
     "date": "2027-01-01",
     "notes": "Les feux d’artifice éclairent les cimes 🎆\n\nAu Nouvel An, regarde les sommets et la neige des sapins prendre la couleur de chaque fusée. Le 14 juillet, c’est au tour des palmiers de s’illuminer.\n\nLe flash suit les étincelles qui retombent. Le grand rond de lumière qui apparaissait sous l’explosion a disparu.",
