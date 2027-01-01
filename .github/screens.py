@@ -1,4 +1,6 @@
 """Parcours sur un émulateur neuf. Seuls les écrans de Potiwotah sont publiés."""
+import datetime as dt
+from zoneinfo import ZoneInfo
 import os
 import pathlib
 import shutil
@@ -38,13 +40,47 @@ def tap(label):
 
 def capture(name, label):
     screen(label)
+    if clock() != expected:
+        set_clock()
+        time.sleep(2)
+    print(name, clock(), flush=True)
     png = adb('exec-out', 'screencap', '-p')
+    assert clock() == expected
     assert png.startswith(b'\x89PNG') and len(png) > 40000
     pathlib.Path(name + '.png').write_bytes(png)
 
 
 apk, = pathlib.Path('.').glob('*.apk')
+version = re.fullmatch(r'potiwotah-(\d+\.\d+\.\d+)\.apk', apk.name).group(1)
+# Même scène et même lumière pour comparer les versions, quelle que soit la date du build.
+moment = dt.datetime(2027, 9, 11, 16, 7, tzinfo=ZoneInfo('Europe/Paris'))
+expected = moment.strftime('%Y-%m-%d_%H:%M')
+
+
+def set_clock():
+    try:
+        adb('shell', 'cmd', 'alarm', 'set-time', str(int(moment.timestamp() * 1000)))
+    except subprocess.CalledProcessError:
+        pass
+    if clock() != expected:
+        # Certaines images AOSP n’exposent pas la commande du service AlarmManager.
+        adb('shell', 'date', '-u', moment.astimezone(dt.timezone.utc).strftime('%m%d%H%M%Y.00'))
+    assert clock() == expected, (clock(), expected)
+
+
+def clock():
+    return adb('shell', 'date', '+%Y-%m-%d_%H:%M').decode().strip()
+
+
 adb('install', str(apk))
+adb('root')
+adb('wait-for-device')
+adb('shell', 'settings', 'put', 'global', 'auto_time', '0')
+adb('shell', 'settings', 'put', 'global', 'auto_time_zone', '0')
+adb('shell', 'settings', 'put', 'system', 'time_12_24', '24')
+adb('shell', 'cmd', 'alarm', 'set-timezone', 'Europe/Paris')
+set_clock()
+print('Horloge Android', clock(), flush=True)
 adb('shell', 'am', 'start', '-W', '-n', package + '/.MainActivity')
 tap('Gourde')
 tap('Tasse')
@@ -56,7 +92,6 @@ tap('Réglages')
 capture('reglages', 'Réglages')
 
 # Les URL changent à chaque version pour éviter de conserver les anciennes captures en cache.
-version = re.fullmatch(r'potiwotah-(\d+\.\d+\.\d+)\.apk', apk.name).group(1)
 archive = pathlib.Path('captures') / ('v' + version)
 archive.mkdir(parents=True, exist_ok=True)
 for name in ('accueil.png', 'calendrier.png', 'reglages.png'):
