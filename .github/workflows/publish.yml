@@ -24,5 +24,10 @@ jobs:
           grep -Fx 'Signer #1 certificate SHA-256 digest: bf2c55fa8ad3498a1bedd9b9dd734721f8f610f011be14e214b26af9b6d936d4' "$RUNNER_TEMP/cert"
           "$(dirname "$tools")/aapt" dump badging "$apk" > "$RUNNER_TEMP/info"
           grep -F "package: name='io.github.aurelbec.potiwotah'" "$RUNNER_TEMP/info" | grep -F "versionName='${tag#v}'"
-          gh release create "$tag" "$apk" --target main --title "Potiwotah $tag" --notes-file notes.md
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release download "$tag" -p "$apk" -D "$RUNNER_TEMP"
+            cmp "$apk" "$RUNNER_TEMP/$apk"
+          else
+            gh release create "$tag" "$apk" --target main --title "Potiwotah $tag" --notes-file notes.md
+          fi
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
