@@ -4,7 +4,7 @@ Enregistre tes verres d’eau en un geste et regarde ton poticha se transformer 
 
 **[Télécharger sur Android](https://aurelbec.github.io/potiwotah-releases/)** · [Les aventures des potichas](https://github.com/AurelBec/potiwotah-releases/releases)
 
-<p><img width="31%" src="accueil.png?v=1.4.1" alt="Accueil avec le pirate"> <img width="31%" src="calendrier.png?v=1.4.1" alt="Calendrier"> <img width="31%" src="reglages.png?v=1.4.1" alt="Réglages"></p>
+<p><img width="31%" src="captures/v1.4.1/accueil.png" alt="Accueil avec le pirate"> <img width="31%" src="captures/v1.4.1/calendrier.png" alt="Calendrier"> <img width="31%" src="captures/v1.4.1/reglages.png" alt="Réglages"></p>
 
 *Captures Android · v1.4.1 · Données de démonstration.*
 

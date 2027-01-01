@@ -102,6 +102,6 @@ for name in ('accueil.png', 'calendrier.png', 'reglages.png'):
 
 for name in ('README.md', 'index.html'):
     path = pathlib.Path(name)
-    text = re.sub(r'\.png\?v=[0-9.]+', '.png?v=' + version, path.read_text())
+    text = re.sub(r'captures/v[0-9.]+/', f'captures/v{version}/', path.read_text())
     text = re.sub(r'Captures Android · v[0-9.]+', 'Captures Android · v' + version, text)
     path.write_text(text)
