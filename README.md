@@ -1,3 +1,5 @@
+> Ce dépôt conserve la version de transition 1.4.4. [Télécharger la dernière version de Potiwotah](https://aurelbec.github.io/potiwotah/) · [Dépôt principal](https://github.com/AurelBec/potiwotah)
+
 # Potiwotah 💧
 
 Enregistre tes verres d’eau en un geste et regarde ton poticha se transformer au fil de la journée. Choisis son nom, son style et les heures où il te rappelle de boire.

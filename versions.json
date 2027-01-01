@@ -1,5 +1,11 @@
 [
   {
+    "tag": "v1.4.4",
+    "date": "2027-01-01",
+    "notes": "Les potichas déménagent 🐾\n\nLes téléchargements et les aventures des potichas rejoignent le dépôt de l’application. À partir de cette version, la pastille rouge et le bouton dans Réglages → À propos utilisent la nouvelle adresse.\n\nInstalle la mise à jour sans désinstaller Potiwotah pour conserver ton historique et tes réglages.",
+    "versionCode": 59
+  },
+  {
     "tag": "v1.4.3",
     "date": "2027-01-01",
     "notes": "Une petite pastille rouge pour les nouvelles versions 🔴\n\nÀ partir de cette version, Potiwotah vérifie à l’ouverture si une mise à jour est disponible. La pastille te guide de Réglages à À propos, puis au bouton « Mettre à jour ». Tu choisis quand télécharger l’APK.\n\nL’application consulte la liste publique des versions sur GitHub Pages. Ton historique et tes réglages restent sur ton téléphone. Sans connexion, tu peux continuer à enregistrer tes verres comme d’habitude.",
