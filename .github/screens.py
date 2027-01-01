@@ -47,11 +47,13 @@ def capture(name, label):
     png = adb('exec-out', 'screencap', '-p')
     assert clock() == expected
     assert png.startswith(b'\x89PNG') and len(png) > 40000
-    pathlib.Path(name + '.png').write_bytes(png)
+    (archive / (name + '.png')).write_bytes(png)
 
 
 apk, = pathlib.Path('.').glob('*.apk')
 version = re.fullmatch(r'potiwotah-(\d+\.\d+\.\d+)\.apk', apk.name).group(1)
+archive = pathlib.Path('captures') / ('v' + version)
+archive.mkdir(parents=True, exist_ok=True)
 # Même scène et même lumière pour comparer les versions, quelle que soit la date du build.
 moment = dt.datetime(2027, 9, 11, 16, 7, tzinfo=ZoneInfo('Europe/Paris'))
 expected = moment.strftime('%Y-%m-%d_%H:%M')
@@ -92,13 +94,11 @@ tap('Réglages')
 capture('reglages', 'Réglages')
 
 # Les URL changent à chaque version pour éviter de conserver les anciennes captures en cache.
-archive = pathlib.Path('captures') / ('v' + version)
-archive.mkdir(parents=True, exist_ok=True)
-for name in ('accueil.png', 'calendrier.png', 'reglages.png'):
-    shutil.copyfile(name, archive / name)
 if os.environ.get('ARCHIVE'):
-    # Seul le dossier de la version historique sera commité.
     raise SystemExit(0)
+
+for name in ('accueil.png', 'calendrier.png', 'reglages.png'):
+    shutil.copyfile(archive / name, name)
 
 for name in ('README.md', 'index.html'):
     path = pathlib.Path(name)
