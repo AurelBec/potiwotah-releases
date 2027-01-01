@@ -41,7 +41,7 @@ jobs:
           gh auth setup-git
           git config user.name Potiwotah
           git config user.email AurelBec@users.noreply.github.com
-          git add accueil.png calendrier.png reglages.png
+          git add accueil.png calendrier.png reglages.png README.md index.html
           git diff --cached --quiet && exit 0
           git commit -m "Captures Android de $(basename *.apk)"
           git pull --rebase origin main

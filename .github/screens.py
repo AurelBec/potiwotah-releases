@@ -52,3 +52,11 @@ tap('Stats')
 capture('calendrier', 'Stats')
 tap('Réglages')
 capture('reglages', 'Réglages')
+
+# Les URL changent à chaque version pour éviter de conserver les anciennes captures en cache.
+version = re.fullmatch(r'potiwotah-(\d+\.\d+\.\d+)\.apk', apk.name).group(1)
+for name in ('README.md', 'index.html'):
+    path = pathlib.Path(name)
+    text = re.sub(r'\.png\?v=[0-9.]+', '.png?v=' + version, path.read_text())
+    text = re.sub(r'Captures Android · v[0-9.]+', 'Captures Android · v' + version, text)
+    path.write_text(text)
