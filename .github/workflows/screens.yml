@@ -1,11 +1,16 @@
 name: Captures Android
 on:
   workflow_dispatch:
+    inputs:
+      archive:
+        description: Version historique à illustrer (ex. v1.2.0), vide pour la dernière
+        type: string
+        required: false
   workflow_run:
     workflows: [Publication Android]
     types: [completed]
 concurrency:
-  group: captures
+  group: captures-${{ inputs.archive || 'latest' }}
   cancel-in-progress: true
 permissions:
   contents: write
@@ -15,15 +20,22 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 18
+    env:
+      ARCHIVE: ${{ inputs.archive }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Dernier APK public
+      - name: APK public à illustrer
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download -p '*.apk'
+          if [[ -n "$ARCHIVE" ]]; then
+            [[ "$ARCHIVE" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            gh release download "$ARCHIVE" -p "potiwotah-${ARCHIVE#v}.apk"
+          else
+            gh release download -p '*.apk'
+          fi
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
@@ -41,9 +53,16 @@ jobs:
           gh auth setup-git
           git config user.name Potiwotah
           git config user.email AurelBec@users.noreply.github.com
-          git add accueil.png calendrier.png reglages.png README.md index.html
+          git add captures
+          if [[ -z "$ARCHIVE" ]]; then
+            git add accueil.png calendrier.png reglages.png README.md index.html
+          fi
           git diff --cached --quiet && exit 0
           git commit -m "Captures Android de $(basename *.apk)"
-          git pull --rebase origin main
-          git push origin main
+          for attempt in {1..8}; do
+            git pull --rebase origin main
+            if git push origin main; then break; fi
+            sleep $((RANDOM % 8 + 2))
+          done
+          git merge-base --is-ancestor HEAD origin/main
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

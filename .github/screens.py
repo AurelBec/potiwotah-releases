@@ -1,5 +1,7 @@
 """Parcours sur un émulateur neuf. Seuls les écrans de Potiwotah sont publiés."""
+import os
 import pathlib
+import shutil
 import re
 import subprocess
 import time
@@ -55,6 +57,14 @@ capture('reglages', 'Réglages')
 
 # Les URL changent à chaque version pour éviter de conserver les anciennes captures en cache.
 version = re.fullmatch(r'potiwotah-(\d+\.\d+\.\d+)\.apk', apk.name).group(1)
+archive = pathlib.Path('captures') / ('v' + version)
+archive.mkdir(parents=True, exist_ok=True)
+for name in ('accueil.png', 'calendrier.png', 'reglages.png'):
+    shutil.copyfile(name, archive / name)
+if os.environ.get('ARCHIVE'):
+    # Seul le dossier de la version historique sera commité.
+    raise SystemExit(0)
+
 for name in ('README.md', 'index.html'):
     path = pathlib.Path(name)
     text = re.sub(r'\.png\?v=[0-9.]+', '.png?v=' + version, path.read_text())
