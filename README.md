@@ -12,4 +12,4 @@ Enregistre tes verres d’eau en un geste et regarde ton poticha se transformer 
 
 Ouvre le site sur ton téléphone ou scanne ce code. Télécharge puis ouvre le fichier APK. Si Android te le demande, autorise ton navigateur à installer cette application. Pour une mise à jour, garde l’appli installée afin de conserver ton historique.
 
-<img width="150" src="qr.png" alt="Code QR vers la page de téléchargement">
+<img width="150" src="qr.svg" alt="Code QR vers la page de téléchargement">
