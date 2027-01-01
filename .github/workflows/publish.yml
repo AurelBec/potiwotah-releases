@@ -1,0 +1,28 @@
+name: Publication Android
+on:
+  push:
+    branches: ['incoming/v*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Vérifier et publier la version stable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=${GITHUB_REF_NAME#incoming/}
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          apk="potiwotah-${tag#v}.apk"
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$tools" verify --print-certs "$apk" > "$RUNNER_TEMP/cert"
+          grep -Fx 'Signer #1 certificate SHA-256 digest: bf2c55fa8ad3498a1bedd9b9dd734721f8f610f011be14e214b26af9b6d936d4' "$RUNNER_TEMP/cert"
+          "$(dirname "$tools")/aapt" dump badging "$apk" > "$RUNNER_TEMP/info"
+          grep -F "package: name='io.github.aurelbec.potiwotah'" "$RUNNER_TEMP/info" | grep -F "versionName='${tag#v}'"
+          gh release create "$tag" "$apk" --target main --title "Potiwotah $tag" --notes-file notes.md
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"

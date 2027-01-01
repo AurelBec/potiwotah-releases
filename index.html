@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potiwotah · Télécharger pour Android</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f51;background:#fffbef;font:17px/1.5 system-ui,sans-serif}
+header{background:#e5eeff;border-bottom:3px solid;overflow:hidden}
+main,section{margin:auto;max-width:920px;padding:36px 24px}
+main,.row{display:flex;align-items:center;gap:5%}
+h1,h2{font-family:ui-rounded,'Arial Rounded MT Bold',system-ui;letter-spacing:-.04em;line-height:1.08}
+h1{font-size:clamp(44px,8vw,76px);margin:0}h2{font-size:32px;margin:0 0 16px}
+a{color:#145484;font-weight:700}#download{background:#a7ecdb;border:2px solid;border-radius:20px;box-shadow:0 4px;color:inherit;text-decoration:none;display:inline-block;padding:15px 20px;font-weight:800}
+small{display:block;margin:14px 0;color:#425875}.phone{width:37%}.qr{width:136px;padding:7px;background:white}
+figure{margin:0;width:46%;text-align:center;font-weight:700}figure img{width:100%;border-radius:24px;border:2px solid}
+details{padding:14px 0;border-top:1px solid #b5c5ce}summary{cursor:pointer;font-weight:750}
+section+section{padding-top:0}#history p{white-space:pre-line}
+@media(max-width:620px){main{flex-direction:column;text-align:center;padding:32px 18px 0}.phone{width:75%;margin:12px 0 -12%}.qr{display:none}section{padding:28px 20px}figure img{border-radius:14px}}
+</style>
+<header><main><div><h1>Potiwotah</h1>
+<p>Un verre, une tasse, une gourde… Enregistre chaque prise en un geste et découvre les six transformations de ton poticha.</p>
+<a id="download" href="https://github.com/AurelBec/potiwotah-releases/releases/latest">Télécharger pour Android ↓</a>
+<small id="version">Android 8 et versions suivantes · APK</small>
+<a href="#aventures">Les aventures des potichas</a></div>
+<img class="phone" src="accueil.png" alt="Le pirate veille sur ton objectif du jour"></main></header>
+<section class="row"><div><h2>Sur ton téléphone</h2>
+Ouvre le fichier APK téléchargé. Si Android le demande, autorise ton navigateur à installer l’application.
+<p><b>Déjà installé ?</b> Choisis « Mettre à jour » sans désinstaller Potiwotah pour conserver ton historique.</p></div>
+<img class="qr" src="qr.png" alt="Scanner pour ouvrir cette page sur ton téléphone"></section>
+<section><div class="row"><figure><img src="calendrier.png" alt="Calendrier des prises">Tes journées</figure><figure><img src="reglages.png" alt="Choix du style, de l’objectif et des rappels">Tes réglages</figure></div>
+<small>Aperçus de la maquette avec des données de démonstration.</small></section>
+<section id="aventures"><h2>Les aventures des potichas</h2>
+<div id="history"></div><a href="https://github.com/AurelBec/potiwotah-releases/releases">Toutes les versions sur GitHub</a></section>
+<script>
+fetch('versions.json').then(r=>r.json()).then(versions=>{
+ for(const [i,{tag,date,notes}] of versions.entries()){
+  const url='https://github.com/AurelBec/potiwotah-releases/releases/download/'+tag+'/potiwotah-'+tag.slice(1)+'.apk';
+  if(!i){
+   document.querySelector('#download').href=url;
+   document.querySelector('#version').textContent=tag+' · Android 8 et versions suivantes · APK';
+  }
+  const item=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p'),a=document.createElement('a');
+  summary.textContent=tag+' · '+new Date(date+'T12:00:00Z').toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'UTC'});
+  p.textContent=notes;a.href=url;a.textContent='Télécharger la '+tag;
+  item.open=i===0;item.append(summary,p,a);document.querySelector('#history').append(item);
+ }
+});
+</script></html>
