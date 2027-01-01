@@ -1,5 +1,10 @@
 [
   {
+    "tag": "v1.4.1",
+    "date": "2027-01-01",
+    "notes": "Les potichas retrouvent leur ombre 🐾\n\nL’ombre rejoint les pattes des six potichas animés et reste au sol quand le pirate ou le champion saute. La sirène retrouve aussi son ombre en mode dessin.\n\nDans Réglages → À propos, « Télécharger la dernière version » ouvre maintenant la page de Potiwotah. Tu peux y télécharger les prochaines mises à jour sans compte GitHub.\n\nPour garder ton historique, ouvre le fichier APK et choisis « Mettre à jour » sans désinstaller l’application."
+  },
+  {
     "tag": "v1.4.0",
     "date": "2026-12-28",
     "notes": "Un petit geste pour chaque gorgée 🐾\n\nEn mode Photo, touche ton potichat ou ajoute une prise pour le voir réagir.\n\n- Le pirate trinque avec sa bouteille de WOTAH.\n- Le champion lève le pouce et fait un clin d’œil.\n- Le cactus essuie une larme, le chameau se lèche le museau, le poisson fait la brasse et la sirène te salue deux fois.\n\nLes gestes sont activés par défaut. Pour retrouver les mimiques du visage, désactive Gestes photo dans Réglages → Potichat et ambiance.\n\nLa mer descend au pied de l’écran 🌊\n\nLa plage accueille le potichat et les vagues entourent les boutons de prise. Dans Stats et Réglages, la mer redescend au niveau des onglets et laisse la dernière carte à l’abri du voilier."
